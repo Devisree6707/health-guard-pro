@@ -4,11 +4,25 @@ interface DashboardPageProps {
   role: string;
 }
 
-const stats = [
+const adminStats = [
   { label: "Total Patients", value: "2,847", icon: Users, change: "+12%" },
   { label: "Active Records", value: "14,392", icon: FileText, change: "+8%" },
   { label: "Security Score", value: "98/100", icon: Shield, change: "+2" },
   { label: "Threats Blocked", value: "1,247", icon: AlertTriangle, change: "24h" },
+];
+
+const doctorStats = [
+  { label: "My Patients", value: "142", icon: Users, change: "+3" },
+  { label: "Records Updated", value: "38", icon: FileText, change: "today" },
+  { label: "Appointments", value: "12", icon: Activity, change: "this week" },
+  { label: "Pending Reviews", value: "7", icon: AlertTriangle, change: "urgent" },
+];
+
+const patientStats = [
+  { label: "My Records", value: "3", icon: FileText, change: "updated" },
+  { label: "Upcoming Visits", value: "1", icon: Activity, change: "Mar 20" },
+  { label: "Prescriptions", value: "2", icon: Shield, change: "active" },
+  { label: "Messages", value: "0", icon: Users, change: "new" },
 ];
 
 const recentActivity = [
