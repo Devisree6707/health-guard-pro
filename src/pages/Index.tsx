@@ -36,7 +36,7 @@ const Index = () => {
     switch (currentPage) {
       case "dashboard": return <DashboardPage role={role} />;
       case "patients": return <PatientsPage />;
-      case "records": return <MedicalRecordsPage />;
+      case "records": return <MedicalRecordsPage role={role} />;
       case "security": return <SecurityCenterPage />;
       case "audit": return <AuditLogsPage />;
       case "pentest": return <PenTestPage />;
