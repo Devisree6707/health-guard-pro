@@ -48,13 +48,22 @@ const securityChecks = [
 ];
 
 export const DashboardPage = ({ role }: DashboardPageProps) => {
+  const stats = role === "patient" ? patientStats : role === "doctor" ? doctorStats : adminStats;
+  const greeting = role === "patient"
+    ? "Your health overview"
+    : role === "doctor"
+    ? "Your practice overview"
+    : role === "nurse"
+    ? "Ward overview"
+    : "System overview and security status";
+
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-display font-bold">Dashboard</h1>
-        <p className="text-sm text-muted-foreground mt-1">
-          {role === "admin" ? "System overview and security status" : "Welcome back to SecureMed"}
-        </p>
+        <h1 className="text-2xl font-display font-bold">
+          {role === "patient" ? "My Dashboard" : "Dashboard"}
+        </h1>
+        <p className="text-sm text-muted-foreground mt-1">{greeting}</p>
       </div>
 
       {/* Stats Grid */}
