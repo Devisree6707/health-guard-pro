@@ -154,9 +154,12 @@ export const LoginFlow = ({ onComplete }: LoginFlowProps) => {
                 </form>
 
                 <div className="mt-6 pt-4 border-t">
-                  <p className="text-xs text-muted-foreground text-center">
-                    Demo: admin@securemed.com / Admin@12345678
-                  </p>
+                  <div className="text-xs text-muted-foreground text-center space-y-1">
+                    <p className="font-medium text-foreground/70">Demo Accounts:</p>
+                    <p>Admin: admin@securemed.com / Admin@12345678</p>
+                    <p>Doctor: doctor@securemed.com / Doctor@12345678</p>
+                    <p>Patient: patient@securemed.com / Patient@12345678</p>
+                  </div>
                 </div>
               </div>
             </motion.div>
