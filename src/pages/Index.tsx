@@ -1,10 +1,12 @@
 import { useState } from "react";
+import { useAuth } from "@/hooks/useAuth";
 import { LoginFlow } from "@/components/auth/LoginFlow";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { DashboardPage } from "@/components/dashboard/DashboardPage";
 import { PatientsPage } from "@/components/dashboard/PatientsPage";
 import { MedicalRecordsPage } from "@/components/dashboard/MedicalRecordsPage";
+import { UserManagementPage } from "@/components/dashboard/UserManagementPage";
 import { SecurityCenterPage } from "@/components/dashboard/SecurityCenterPage";
 import { AuditLogsPage } from "@/components/dashboard/AuditLogsPage";
 import { PenTestPage } from "@/components/dashboard/PenTestPage";
@@ -14,29 +16,32 @@ import { SessionsPage } from "@/components/dashboard/SessionsPage";
 import { SettingsPage } from "@/components/dashboard/SettingsPage";
 
 const Index = () => {
-  const [authenticated, setAuthenticated] = useState(false);
-  const [role, setRole] = useState("admin");
+  const { user, role, profile, loading, signOut } = useAuth();
   const [currentPage, setCurrentPage] = useState("dashboard");
 
-  const handleLogin = (userRole: string) => {
-    setRole(userRole);
-    setAuthenticated(true);
-  };
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center gradient-mesh">
+        <div className="w-8 h-8 border-3 border-primary/30 border-t-primary rounded-full animate-spin" />
+      </div>
+    );
+  }
 
-  const handleLogout = () => {
-    setAuthenticated(false);
+  if (!user) {
+    return <LoginFlow />;
+  }
+
+  const handleLogout = async () => {
+    await signOut();
     setCurrentPage("dashboard");
   };
-
-  if (!authenticated) {
-    return <LoginFlow onComplete={handleLogin} />;
-  }
 
   const renderPage = () => {
     switch (currentPage) {
       case "dashboard": return <DashboardPage role={role} />;
       case "patients": return <PatientsPage />;
       case "records": return <MedicalRecordsPage role={role} />;
+      case "users": return <UserManagementPage />;
       case "security": return <SecurityCenterPage />;
       case "audit": return <AuditLogsPage />;
       case "pentest": return <PenTestPage />;
@@ -49,20 +54,15 @@ const Index = () => {
   };
 
   return (
-    <div className="flex h-screen bg-background">
-      {/* Desktop Sidebar */}
+    <div className="flex h-screen bg-background gradient-mesh">
       <div className="hidden md:block">
-        <Sidebar role={role} currentPage={currentPage} onNavigate={setCurrentPage} onLogout={handleLogout} />
+        <Sidebar role={role} currentPage={currentPage} onNavigate={setCurrentPage} onLogout={handleLogout} userName={profile?.full_name} />
       </div>
-
-      {/* Main Content */}
       <main className="flex-1 overflow-y-auto pb-20 md:pb-0">
         <div className="p-4 md:p-8 max-w-7xl mx-auto">
           {renderPage()}
         </div>
       </main>
-
-      {/* Mobile Nav */}
       <MobileNav role={role} currentPage={currentPage} onNavigate={setCurrentPage} />
     </div>
   );

@@ -19,15 +19,17 @@ export const MobileNav = ({ role, currentPage, onNavigate }: MobileNavProps) => 
   const items = mobileItems.filter((item) => item.roles.includes(role));
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 bg-card border-t z-50 md:hidden">
+    <nav className="fixed bottom-0 left-0 right-0 glass-surface z-50 md:hidden safe-area-bottom">
       <div className="flex items-center justify-around py-2 px-1">
         {items.map((item) => (
           <button
             key={item.id}
             onClick={() => onNavigate(item.id)}
             className={cn(
-              "flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-lg vault-transition min-w-0",
-              currentPage === item.id ? "text-secondary" : "text-muted-foreground"
+              "flex flex-col items-center gap-0.5 px-3 py-2 rounded-xl vault-transition min-w-0",
+              currentPage === item.id
+                ? "text-primary bg-primary/10"
+                : "text-muted-foreground"
             )}
           >
             <item.icon className="h-5 w-5" />
