@@ -43,20 +43,28 @@ export const LoginFlow = ({ onComplete }: LoginFlowProps) => {
     return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
   }, []);
 
-  const handleCredentials = (e: React.FormEvent) => {
+  const handleCredentials = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
     setLoading(true);
 
-    setTimeout(() => {
-      const account = demoAccounts[email.toLowerCase()];
-      if (account && account.password === password) {
+    // Simulate network delay for timing-attack resistance
+    await new Promise(resolve => setTimeout(resolve, 800));
+    
+    const account = demoAccounts[email.toLowerCase()];
+    if (account) {
+      const inputHash = await hashPassword(password);
+      if (inputHash === account.passwordHash) {
         setStep("mfa");
       } else {
         setError("Invalid credentials. Please try again.");
       }
-      setLoading(false);
-    }, 800);
+    } else {
+      // Always hash to prevent timing-based user enumeration
+      await hashPassword(password);
+      setError("Invalid credentials. Please try again.");
+    }
+    setLoading(false);
   };
 
   const handleOtp = (index: number, value: string) => {
