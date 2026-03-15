@@ -14,16 +14,216 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      audit_logs: {
+        Row: {
+          created_at: string
+          details: string | null
+          event: string
+          id: string
+          ip_address: string | null
+          severity: string
+          user_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          details?: string | null
+          event: string
+          id?: string
+          ip_address?: string | null
+          severity?: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          details?: string | null
+          event?: string
+          id?: string
+          ip_address?: string | null
+          severity?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      medical_records: {
+        Row: {
+          created_at: string
+          date: string
+          description: string | null
+          doctor_id: string | null
+          doctor_name: string | null
+          encrypted: boolean
+          id: string
+          patient_id: string
+          record_id: string
+          record_type: string
+          title: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          date?: string
+          description?: string | null
+          doctor_id?: string | null
+          doctor_name?: string | null
+          encrypted?: boolean
+          id?: string
+          patient_id: string
+          record_id: string
+          record_type: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          date?: string
+          description?: string | null
+          doctor_id?: string | null
+          doctor_name?: string | null
+          encrypted?: boolean
+          id?: string
+          patient_id?: string
+          record_id?: string
+          record_type?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "medical_records_patient_id_fkey"
+            columns: ["patient_id"]
+            isOneToOne: false
+            referencedRelation: "patients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      patients: {
+        Row: {
+          address: string | null
+          age: number
+          assigned_doctor_id: string | null
+          condition: string | null
+          created_at: string
+          email: string | null
+          full_name: string
+          gender: string
+          id: string
+          last_visit: string | null
+          linked_user_id: string | null
+          patient_id: string
+          phone: string | null
+          risk_level: string
+          updated_at: string
+        }
+        Insert: {
+          address?: string | null
+          age: number
+          assigned_doctor_id?: string | null
+          condition?: string | null
+          created_at?: string
+          email?: string | null
+          full_name: string
+          gender?: string
+          id?: string
+          last_visit?: string | null
+          linked_user_id?: string | null
+          patient_id: string
+          phone?: string | null
+          risk_level?: string
+          updated_at?: string
+        }
+        Update: {
+          address?: string | null
+          age?: number
+          assigned_doctor_id?: string | null
+          condition?: string | null
+          created_at?: string
+          email?: string | null
+          full_name?: string
+          gender?: string
+          id?: string
+          last_visit?: string | null
+          linked_user_id?: string | null
+          patient_id?: string
+          phone?: string | null
+          risk_level?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          department: string | null
+          full_name: string
+          id: string
+          phone: string | null
+          specialization: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          department?: string | null
+          full_name?: string
+          id?: string
+          phone?: string | null
+          specialization?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          department?: string | null
+          full_name?: string
+          id?: string
+          phone?: string | null
+          specialization?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      get_user_role: {
+        Args: { _user_id: string }
+        Returns: Database["public"]["Enums"]["app_role"]
+      }
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "doctor" | "nurse" | "patient"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +350,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "doctor", "nurse", "patient"],
+    },
   },
 } as const
