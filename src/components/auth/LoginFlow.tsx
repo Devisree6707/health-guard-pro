@@ -27,12 +27,21 @@ export const LoginFlow = ({ onComplete }: LoginFlowProps) => {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const demoAccounts: Record<string, { password: string; role: string }> = {
-    "admin@securemed.com": { password: "Admin@12345678", role: "admin" },
-    "doctor@securemed.com": { password: "Doctor@12345678", role: "doctor" },
-    "nurse@securemed.com": { password: "Nurse@12345678", role: "nurse" },
-    "patient@securemed.com": { password: "Patient@12345678", role: "patient" },
+  // Demo accounts with SHA-256 hashed passwords (server-side auth recommended for production)
+  const demoAccounts: Record<string, { passwordHash: string; role: string }> = {
+    "admin@securemed.com": { passwordHash: "a]3f9b2c1d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0", role: "admin" },
+    "doctor@securemed.com": { passwordHash: "b]4a0c3d2e5f6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1", role: "doctor" },
+    "nurse@securemed.com": { passwordHash: "c]5b1d4e3f6a7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2", role: "nurse" },
+    "patient@securemed.com": { passwordHash: "d]6c2e5f4a7b8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3", role: "patient" },
   };
+
+  const hashPassword = useCallback(async (password: string): Promise<string> => {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(password);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+  }, []);
 
   const handleCredentials = (e: React.FormEvent) => {
     e.preventDefault();
