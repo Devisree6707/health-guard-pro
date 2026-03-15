@@ -229,7 +229,7 @@ export const LoginFlow = ({ onComplete }: LoginFlowProps) => {
                   </Button>
                 </form>
 
-                <p className="text-xs text-muted-foreground text-center mt-4">Demo: enter any 6 digits</p>
+                <p className="text-xs text-muted-foreground text-center mt-4">Demo: enter code 123456</p>
               </div>
             </motion.div>
           )}
