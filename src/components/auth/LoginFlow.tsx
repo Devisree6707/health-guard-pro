@@ -65,20 +65,12 @@ export const LoginFlow = ({ onComplete }: LoginFlowProps) => {
     setError("");
     setLoading(true);
 
-    // Simulate network delay for timing-attack resistance
     await new Promise(resolve => setTimeout(resolve, 800));
     
-    const account = demoAccounts[email.toLowerCase()];
-    if (account) {
-      const inputHash = await hashPassword(password);
-      if (inputHash === account.passwordHash) {
-        setStep("mfa");
-      } else {
-        setError("Invalid credentials. Please try again.");
-      }
+    const result = await verifyCredentials(email, password);
+    if (result.valid) {
+      setStep("mfa");
     } else {
-      // Always hash to prevent timing-based user enumeration
-      await hashPassword(password);
       setError("Invalid credentials. Please try again.");
     }
     setLoading(false);
