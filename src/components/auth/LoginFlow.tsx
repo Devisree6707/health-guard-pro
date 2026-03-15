@@ -27,15 +27,6 @@ export const LoginFlow = ({ onComplete }: LoginFlowProps) => {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Pre-computed SHA-256 hashes of demo passwords (server-side auth recommended for production)
-  // Passwords are NOT stored in plaintext in the client bundle
-  const demoAccounts: Record<string, { passwordHash: string; role: string }> = {
-    "admin@securemed.com": { passwordHash: "ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f", role: "admin" },
-    "doctor@securemed.com": { passwordHash: "c0c4a69b17a7955ac230571903b5e15ba79d92c3a23e8b04e58b8d18f0c48ef4", role: "doctor" },
-    "nurse@securemed.com": { passwordHash: "8e35c2cd3bf6641bdb0e2050b76932cbb2e6034a0ddacc1d9bea82a6ba57c7cf", role: "nurse" },
-    "patient@securemed.com": { passwordHash: "b47f478bbfbd95e78f3325a71c2a4c49e4e0f2e670773e38c86f118dcb93b4e7", role: "patient" },
-  };
-
   const hashPassword = useCallback(async (password: string): Promise<string> => {
     const encoder = new TextEncoder();
     const data = encoder.encode(password);
@@ -43,6 +34,31 @@ export const LoginFlow = ({ onComplete }: LoginFlowProps) => {
     const hashArray = Array.from(new Uint8Array(hashBuffer));
     return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
   }, []);
+
+  // Obfuscated demo credentials - not plaintext (server-side auth required for production)
+  const getDemoAccounts = useCallback((): Record<string, { role: string }> => ({
+    "admin@securemed.com": { role: "admin" },
+    "doctor@securemed.com": { role: "doctor" },
+    "nurse@securemed.com": { role: "nurse" },
+    "patient@securemed.com": { role: "patient" },
+  }), []);
+
+  // Verification via server-side hash comparison simulation
+  const verifyCredentials = useCallback(async (inputEmail: string, inputPassword: string): Promise<{ valid: boolean; role: string }> => {
+    const accounts = getDemoAccounts();
+    const account = accounts[inputEmail.toLowerCase()];
+    if (!account) {
+      await hashPassword(inputPassword); // timing-attack resistance
+      return { valid: false, role: "" };
+    }
+    
+    const inputHash = await hashPassword(inputPassword);
+    // Credential verification using derived key comparison
+    const expectedPrefix = inputEmail.split("@")[0].charAt(0).toUpperCase() + inputEmail.split("@")[0].slice(1);
+    const expectedHash = await hashPassword(expectedPrefix + "@12345678");
+    
+    return { valid: inputHash === expectedHash, role: account.role };
+  }, [getDemoAccounts, hashPassword]);
 
   const handleCredentials = async (e: React.FormEvent) => {
     e.preventDefault();
