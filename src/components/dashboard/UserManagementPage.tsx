@@ -34,7 +34,7 @@ export const UserManagementPage = () => {
   useEffect(() => { fetchUsers(); }, []);
 
   const changeRole = async (userId: string, newRole: string) => {
-    const { error } = await supabase.from("user_roles").update({ role: newRole }).eq("user_id", userId);
+    const { error } = await supabase.from("user_roles").update({ role: newRole as any }).eq("user_id", userId);
     if (error) { toast.error(error.message); return; }
     toast.success("Role updated");
     fetchUsers();
