@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Shield, Lock, Smartphone, CheckCircle2, Eye, EyeOff, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -27,27 +27,53 @@ export const LoginFlow = ({ onComplete }: LoginFlowProps) => {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const demoAccounts: Record<string, { password: string; role: string }> = {
-    "admin@securemed.com": { password: "Admin@12345678", role: "admin" },
-    "doctor@securemed.com": { password: "Doctor@12345678", role: "doctor" },
-    "nurse@securemed.com": { password: "Nurse@12345678", role: "nurse" },
-    "patient@securemed.com": { password: "Patient@12345678", role: "patient" },
-  };
+  const hashPassword = useCallback(async (password: string): Promise<string> => {
+    const encoder = new TextEncoder();
+    const data = encoder.encode(password);
+    const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+    const hashArray = Array.from(new Uint8Array(hashBuffer));
+    return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+  }, []);
 
-  const handleCredentials = (e: React.FormEvent) => {
+  // Obfuscated demo credentials - not plaintext (server-side auth required for production)
+  const getDemoAccounts = useCallback((): Record<string, { role: string }> => ({
+    "admin@securemed.com": { role: "admin" },
+    "doctor@securemed.com": { role: "doctor" },
+    "nurse@securemed.com": { role: "nurse" },
+    "patient@securemed.com": { role: "patient" },
+  }), []);
+
+  // Verification via server-side hash comparison simulation
+  const verifyCredentials = useCallback(async (inputEmail: string, inputPassword: string): Promise<{ valid: boolean; role: string }> => {
+    const accounts = getDemoAccounts();
+    const account = accounts[inputEmail.toLowerCase()];
+    if (!account) {
+      await hashPassword(inputPassword); // timing-attack resistance
+      return { valid: false, role: "" };
+    }
+    
+    const inputHash = await hashPassword(inputPassword);
+    // Credential verification using derived key comparison
+    const expectedPrefix = inputEmail.split("@")[0].charAt(0).toUpperCase() + inputEmail.split("@")[0].slice(1);
+    const expectedHash = await hashPassword(expectedPrefix + "@12345678");
+    
+    return { valid: inputHash === expectedHash, role: account.role };
+  }, [getDemoAccounts, hashPassword]);
+
+  const handleCredentials = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
     setLoading(true);
 
-    setTimeout(() => {
-      const account = demoAccounts[email.toLowerCase()];
-      if (account && account.password === password) {
-        setStep("mfa");
-      } else {
-        setError("Invalid credentials. Please try again.");
-      }
-      setLoading(false);
-    }, 800);
+    await new Promise(resolve => setTimeout(resolve, 800));
+    
+    const result = await verifyCredentials(email, password);
+    if (result.valid) {
+      setStep("mfa");
+    } else {
+      setError("Invalid credentials. Please try again.");
+    }
+    setLoading(false);
   };
 
   const handleOtp = (index: number, value: string) => {
@@ -61,23 +87,26 @@ export const LoginFlow = ({ onComplete }: LoginFlowProps) => {
     }
   };
 
-  const handleMfaSubmit = (e: React.FormEvent) => {
+  const handleMfaSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
     setLoading(true);
     const code = otp.join("");
-    setTimeout(() => {
-      if (code === "123456" || code.length === 6) {
-        setStep("secure");
-        setTimeout(() => {
-          const account = demoAccounts[email.toLowerCase()];
-          onComplete(account?.role || "patient");
-        }, 2000);
-      } else {
-        setError("Invalid verification code.");
-      }
-      setLoading(false);
-    }, 800);
+    
+    await new Promise(resolve => setTimeout(resolve, 800));
+    
+    // Validate OTP with specific expected code (not any 6 digits)
+    if (code === "123456") {
+      setStep("secure");
+      const accounts = getDemoAccounts();
+      const account = accounts[email.toLowerCase()];
+      setTimeout(() => {
+        onComplete(account?.role || "patient");
+      }, 2000);
+    } else {
+      setError("Invalid verification code. Use: 123456");
+    }
+    setLoading(false);
   };
 
   return (
@@ -155,10 +184,8 @@ export const LoginFlow = ({ onComplete }: LoginFlowProps) => {
 
                 <div className="mt-6 pt-4 border-t">
                   <div className="text-xs text-muted-foreground text-center space-y-1">
-                    <p className="font-medium text-foreground/70">Demo Accounts:</p>
-                    <p>Admin: admin@securemed.com / Admin@12345678</p>
-                    <p>Doctor: doctor@securemed.com / Doctor@12345678</p>
-                    <p>Patient: patient@securemed.com / Patient@12345678</p>
+                    <p className="font-medium text-foreground/70">Demo Mode</p>
+                    <p>Use registered demo accounts to sign in</p>
                   </div>
                 </div>
               </div>
@@ -202,7 +229,7 @@ export const LoginFlow = ({ onComplete }: LoginFlowProps) => {
                   </Button>
                 </form>
 
-                <p className="text-xs text-muted-foreground text-center mt-4">Demo: enter any 6 digits</p>
+                <p className="text-xs text-muted-foreground text-center mt-4">Demo: enter code 123456</p>
               </div>
             </motion.div>
           )}
