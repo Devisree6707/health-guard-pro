@@ -172,10 +172,8 @@ export const LoginFlow = ({ onComplete }: LoginFlowProps) => {
 
                 <div className="mt-6 pt-4 border-t">
                   <div className="text-xs text-muted-foreground text-center space-y-1">
-                    <p className="font-medium text-foreground/70">Demo Accounts:</p>
-                    <p>Admin: admin@securemed.com / Admin@12345678</p>
-                    <p>Doctor: doctor@securemed.com / Doctor@12345678</p>
-                    <p>Patient: patient@securemed.com / Patient@12345678</p>
+                    <p className="font-medium text-foreground/70">Demo Mode</p>
+                    <p>Use registered demo accounts to sign in</p>
                   </div>
                 </div>
               </div>
