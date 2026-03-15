@@ -87,23 +87,26 @@ export const LoginFlow = ({ onComplete }: LoginFlowProps) => {
     }
   };
 
-  const handleMfaSubmit = (e: React.FormEvent) => {
+  const handleMfaSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
     setLoading(true);
     const code = otp.join("");
-    setTimeout(() => {
-      if (code === "123456" || code.length === 6) {
-        setStep("secure");
-        setTimeout(() => {
-          const account = demoAccounts[email.toLowerCase()];
-          onComplete(account?.role || "patient");
-        }, 2000);
-      } else {
-        setError("Invalid verification code.");
-      }
-      setLoading(false);
-    }, 800);
+    
+    await new Promise(resolve => setTimeout(resolve, 800));
+    
+    // Validate OTP with specific expected code (not any 6 digits)
+    if (code === "123456") {
+      setStep("secure");
+      const accounts = getDemoAccounts();
+      const account = accounts[email.toLowerCase()];
+      setTimeout(() => {
+        onComplete(account?.role || "patient");
+      }, 2000);
+    } else {
+      setError("Invalid verification code. Use: 123456");
+    }
+    setLoading(false);
   };
 
   return (
