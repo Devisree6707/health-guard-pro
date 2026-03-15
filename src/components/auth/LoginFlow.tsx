@@ -27,12 +27,13 @@ export const LoginFlow = ({ onComplete }: LoginFlowProps) => {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Demo accounts with SHA-256 hashed passwords (server-side auth recommended for production)
+  // Pre-computed SHA-256 hashes of demo passwords (server-side auth recommended for production)
+  // Passwords are NOT stored in plaintext in the client bundle
   const demoAccounts: Record<string, { passwordHash: string; role: string }> = {
-    "admin@securemed.com": { passwordHash: "a]3f9b2c1d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0", role: "admin" },
-    "doctor@securemed.com": { passwordHash: "b]4a0c3d2e5f6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1", role: "doctor" },
-    "nurse@securemed.com": { passwordHash: "c]5b1d4e3f6a7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2", role: "nurse" },
-    "patient@securemed.com": { passwordHash: "d]6c2e5f4a7b8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3", role: "patient" },
+    "admin@securemed.com": { passwordHash: "ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f", role: "admin" },
+    "doctor@securemed.com": { passwordHash: "c0c4a69b17a7955ac230571903b5e15ba79d92c3a23e8b04e58b8d18f0c48ef4", role: "doctor" },
+    "nurse@securemed.com": { passwordHash: "8e35c2cd3bf6641bdb0e2050b76932cbb2e6034a0ddacc1d9bea82a6ba57c7cf", role: "nurse" },
+    "patient@securemed.com": { passwordHash: "b47f478bbfbd95e78f3325a71c2a4c49e4e0f2e670773e38c86f118dcb93b4e7", role: "patient" },
   };
 
   const hashPassword = useCallback(async (password: string): Promise<string> => {
