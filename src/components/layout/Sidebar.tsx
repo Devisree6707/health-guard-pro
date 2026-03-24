@@ -47,11 +47,12 @@ export const Sidebar = ({ role, currentPage, onNavigate, onLogout, userName }: S
           <Shield className="h-4.5 w-4.5 text-sidebar-primary" />
         </div>
         {!collapsed && (
-          <div className="overflow-hidden">
+          <div className="overflow-hidden flex-1">
             <h2 className="font-display font-bold text-sm text-sidebar-foreground tracking-tight">SecureMed</h2>
             <p className="text-xs text-sidebar-muted truncate">{userName || role}</p>
           </div>
         )}
+        {!collapsed && <NotificationBell onClick={() => onNavigate("notifications")} />}
       </div>
 
       {/* Nav */}
