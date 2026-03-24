@@ -6,8 +6,9 @@ import { useAuth } from "@/hooks/useAuth";
 import { toast } from "sonner";
 import { formatDistanceToNow } from "date-fns";
 
-interface Notification {
+interface AppNotification {
   id: string;
+  user_id: string;
   title: string;
   message: string;
   type: string;
