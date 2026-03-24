@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ["'Space Grotesk'", "sans-serif"],
-        body: ["'DM Sans'", "sans-serif"],
+        display: ["'Plus Jakarta Sans'", "sans-serif"],
+        body: ["'Inter'", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",
@@ -81,7 +81,6 @@ export default {
         card: "var(--shadow-card)",
         elevated: "var(--shadow-elevated)",
         modal: "var(--shadow-modal)",
-        glow: "var(--shadow-glow)",
       },
       keyframes: {
         "accordion-down": {

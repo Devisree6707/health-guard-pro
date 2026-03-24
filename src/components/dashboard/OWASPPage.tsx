@@ -1,139 +1,142 @@
-import { Shield, CheckCircle2, Lock, Code, Server, Key, Activity, Database, Globe } from "lucide-react";
+import { Shield, CheckCircle2, Lock, Code, Server, Key, Activity, Database, Globe, AlertTriangle } from "lucide-react";
 
 const owaspDetails = [
   {
-    id: "A01", name: "Broken Access Control", icon: Lock,
+    id: "A01", name: "Broken Access Control", icon: Lock, status: "protected",
     implementations: [
-      "Row Level Security (RLS) policies enforced at database level via Supabase",
-      "Role-Based Access Control with Admin, Doctor, Nurse, Patient roles stored in separate table",
-      "Server-side JWT session validation on every API request",
-      "CORS policy restricting origins to trusted domains only",
-      "Deny by default — all resources require explicit permission grants",
+      "Role-Based Access Control (RBAC) with Admin, Doctor, Nurse, Patient roles",
+      "Server-side session validation on every request",
+      "Path traversal prevention with input normalization",
+      "CORS policy restricting origins to trusted domains",
+      "Deny by default — resources inaccessible unless explicitly permitted",
     ],
   },
   {
-    id: "A02", name: "Cryptographic Failures", icon: Key,
+    id: "A02", name: "Cryptographic Failures", icon: Key, status: "protected",
     implementations: [
-      "Argon2id password hashing (replaced bcrypt for quantum resistance)",
-      "TLS 1.3 enforced for all data in transit with HSTS preloaded",
-      "AES-256-GCM encryption for data at rest in PostgreSQL",
-      "No sensitive data exposed in URLs, logs, or error messages",
-      "Secure key management with automated rotation policies",
+      "AES-256 encryption for all data at rest",
+      "TLS 1.3 enforced for data in transit (HSTS preloaded)",
+      "bcrypt password hashing with salt (cost factor 12)",
+      "No sensitive data in URLs, logs, or error messages",
+      "Secure key management with HSM-backed key rotation",
     ],
   },
   {
-    id: "A03", name: "Injection", icon: Code,
+    id: "A03", name: "Injection", icon: Code, status: "protected",
     implementations: [
-      "Parameterized queries via Supabase client SDK — no raw SQL",
-      "Zod schema validation on all user inputs before processing",
-      "Content Security Policy (CSP) preventing inline script execution",
+      "Parameterized queries for all database operations",
+      "Input sanitization and validation on all endpoints",
+      "Content Security Policy (CSP) preventing inline scripts",
       "Output encoding for HTML, JS, URL, and CSS contexts",
-      "WAF rules actively blocking injection patterns",
+      "WAF rules blocking common injection patterns",
     ],
   },
   {
-    id: "A04", name: "Insecure Design", icon: Shield,
+    id: "A04", name: "Insecure Design", icon: Shield, status: "protected",
     implementations: [
-      "STRIDE threat modeling applied during design phase",
-      "Secure development lifecycle (SSDLC) with security reviews",
-      "Defense in depth — multiple overlapping security layers",
-      "Business logic validation enforced server-side via RLS",
-      "Rate limiting on authentication and sensitive endpoints",
+      "Threat modeling during design phase (STRIDE methodology)",
+      "Secure development lifecycle (SSDLC) followed",
+      "Defense in depth — multiple layers of security controls",
+      "Business logic validation on server side",
+      "Rate limiting on all authentication endpoints",
     ],
   },
   {
-    id: "A05", name: "Security Misconfiguration", icon: Server,
+    id: "A05", name: "Security Misconfiguration", icon: Server, status: "protected",
     implementations: [
-      "Automated hardening with infrastructure-as-code",
-      "Zero default credentials — all accounts require strong passwords",
-      "Security headers enforced: HSTS, CSP, X-Frame-Options, X-Content-Type",
-      "Error handling returns generic messages — no stack traces exposed",
-      "Regular configuration audits with automated drift detection",
+      "Automated hardening scripts for all server configs",
+      "No default credentials or unnecessary services",
+      "Security headers enforced (HSTS, CSP, X-Frame-Options)",
+      "Error handling returns generic messages only",
+      "Regular configuration audits and drift detection",
     ],
   },
   {
-    id: "A06", name: "Vulnerable Components", icon: Database,
+    id: "A06", name: "Vulnerable Components", icon: Database, status: "protected",
     implementations: [
-      "Automated dependency scanning (npm audit) in CI/CD pipeline",
-      "Zero known high/critical CVEs verified via automated scans",
-      "Software Bill of Materials (SBOM) maintained and auditable",
-      "Automated patch management with version pinning and lock files",
-      "Regular dependency updates with breaking change analysis",
+      "Automated dependency scanning (SCA) in CI/CD pipeline",
+      "CVE monitoring with real-time alerts",
+      "No components with known critical vulnerabilities",
+      "Software Bill of Materials (SBOM) maintained",
+      "Automated patch management with rollback capability",
     ],
   },
   {
-    id: "A07", name: "Authentication Failures", icon: Key,
+    id: "A07", name: "Authentication Failures", icon: Key, status: "protected",
     implementations: [
-      "Supabase Auth with server-side session management",
-      "Progressive delay and lockout on authentication failures",
-      "JWT tokens with HttpOnly/Secure/SameSite cookie attributes",
-      "Password policy: 8+ chars minimum, breach database check",
-      "Auto-refresh tokens with secure rotation mechanism",
+      "Multi-Factor Authentication (MFA) with TOTP",
+      "Account lockout after 5 failed attempts",
+      "Progressive delay on authentication failures",
+      "Secure session tokens with HttpOnly/Secure/SameSite flags",
+      "Password policy: 12+ chars, complexity, no common passwords",
     ],
   },
   {
-    id: "A08", name: "Software Integrity Failures", icon: Shield,
+    id: "A08", name: "Software Integrity Failures", icon: Shield, status: "protected",
     implementations: [
       "Subresource Integrity (SRI) for all external resources",
-      "Lock files (bun.lock) with hash verification for dependencies",
-      "Code review required for all changes before deployment",
-      "Immutable deployment artifacts with versioning",
-      "Supply chain security monitoring for all npm packages",
+      "Signed CI/CD pipeline with integrity verification",
+      "Code signing and artifact verification",
+      "Immutable infrastructure deployments",
+      "Dependency lock files with hash verification",
     ],
   },
   {
-    id: "A09", name: "Logging & Monitoring Failures", icon: Activity,
+    id: "A09", name: "Logging & Monitoring Failures", icon: Activity, status: "protected",
     implementations: [
-      "Real-time audit logging stored in PostgreSQL with RLS protection",
-      "All authentication events, data access, and modifications logged",
-      "Tamper-proof records — only admins can read, append-only writes",
-      "Structured logging with severity levels for SIEM integration",
-      "Anomaly detection alerting for suspicious access patterns",
+      "Centralized SIEM with real-time alert correlation",
+      "Tamper-proof audit logs with cryptographic chaining",
+      "All auth events, access, and modifications logged",
+      "Automated anomaly detection with ML-based UEBA",
+      "24/7 SOC monitoring with incident response playbooks",
     ],
   },
   {
-    id: "A10", name: "Server-Side Request Forgery", icon: Globe,
+    id: "A10", name: "Server-Side Request Forgery", icon: Globe, status: "protected",
     implementations: [
       "URL allowlisting for all outbound server requests",
       "Network segmentation preventing internal service access",
-      "DNS resolution validation against internal IP ranges",
+      "DNS resolution validation against internal ranges",
       "Egress filtering at network and application layers",
-      "Zod validation for all URL input parameters",
+      "Input validation for all URL parameters",
     ],
   },
 ];
 
-export const OWASPPage = () => (
-  <div className="space-y-6">
-    <div>
-      <h1 className="text-2xl font-display font-bold">OWASP Top 10 Compliance</h1>
-      <p className="text-sm text-muted-foreground mt-1">Detailed security implementation for each OWASP category</p>
-    </div>
-    <div className="space-y-4">
-      {owaspDetails.map((item) => (
-        <div key={item.id} className="glass-card">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="p-2 rounded-xl bg-success/10">
-              <item.icon className="h-5 w-5 text-success" />
-            </div>
-            <div className="flex-1">
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-bold font-mono text-primary">{item.id}</span>
-                <h3 className="font-display font-semibold">{item.name}</h3>
+export const OWASPPage = () => {
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-display font-bold">OWASP Top 10 Compliance</h1>
+        <p className="text-sm text-muted-foreground mt-1">Detailed security implementation for each OWASP category</p>
+      </div>
+
+      <div className="space-y-4">
+        {owaspDetails.map((item) => (
+          <div key={item.id} className="data-card">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="p-2 rounded-lg bg-success/10">
+                <item.icon className="h-5 w-5 text-success" />
               </div>
+              <div className="flex-1">
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-bold font-mono text-secondary">{item.id}</span>
+                  <h3 className="font-display font-semibold">{item.name}</h3>
+                </div>
+              </div>
+              <span className="security-badge-success">Protected</span>
             </div>
-            <span className="security-badge-success">Protected</span>
+            <ul className="space-y-2 ml-2">
+              {item.implementations.map((impl, i) => (
+                <li key={i} className="flex items-start gap-2 text-sm">
+                  <CheckCircle2 className="h-4 w-4 text-success shrink-0 mt-0.5" />
+                  <span>{impl}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul className="space-y-2 ml-2">
-            {item.implementations.map((impl, i) => (
-              <li key={i} className="flex items-start gap-2 text-sm">
-                <CheckCircle2 className="h-4 w-4 text-success shrink-0 mt-0.5" />
-                <span>{impl}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
-  </div>
-);
+  );
+};
