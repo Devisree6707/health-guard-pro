@@ -14,6 +14,8 @@ import { OWASPPage } from "@/components/dashboard/OWASPPage";
 import { InfrastructurePage } from "@/components/dashboard/InfrastructurePage";
 import { SessionsPage } from "@/components/dashboard/SessionsPage";
 import { SettingsPage } from "@/components/dashboard/SettingsPage";
+import { AppointmentsPage } from "@/components/dashboard/AppointmentsPage";
+import { NotificationsPage } from "@/components/dashboard/NotificationsPage";
 
 const Index = () => {
   const { user, role, profile, loading, signOut } = useAuth();
@@ -39,8 +41,10 @@ const Index = () => {
   const renderPage = () => {
     switch (currentPage) {
       case "dashboard": return <DashboardPage role={role} />;
+      case "appointments": return <AppointmentsPage />;
       case "patients": return <PatientsPage />;
       case "records": return <MedicalRecordsPage role={role} />;
+      case "notifications": return <NotificationsPage />;
       case "users": return <UserManagementPage />;
       case "security": return <SecurityCenterPage />;
       case "audit": return <AuditLogsPage />;

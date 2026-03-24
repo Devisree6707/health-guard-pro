@@ -1,9 +1,11 @@
 import { useState } from "react";
 import {
   LayoutDashboard, Users, FileText, Shield, Activity, Settings, LogOut,
-  ChevronLeft, ChevronRight, Lock, AlertTriangle, Database, Monitor, UserCog
+  ChevronLeft, ChevronRight, Lock, AlertTriangle, Database, Monitor, UserCog,
+  CalendarDays, Bell
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { NotificationBell } from "./NotificationBell";
 
 interface SidebarProps {
   role: string;
@@ -15,8 +17,10 @@ interface SidebarProps {
 
 const allNavItems = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, roles: ["admin", "doctor", "nurse", "patient"] },
+  { id: "appointments", label: "Appointments", icon: CalendarDays, roles: ["admin", "doctor", "nurse", "patient"] },
   { id: "patients", label: "Patient Records", icon: Users, roles: ["admin", "doctor", "nurse"] },
   { id: "records", label: "Medical Records", icon: FileText, roles: ["admin", "doctor", "nurse", "patient"] },
+  { id: "notifications", label: "Notifications", icon: Bell, roles: ["admin", "doctor", "nurse", "patient"] },
   { id: "users", label: "User Management", icon: UserCog, roles: ["admin"] },
   { id: "security", label: "Security Center", icon: Shield, roles: ["admin"] },
   { id: "audit", label: "Audit Logs", icon: Activity, roles: ["admin"] },
@@ -43,11 +47,12 @@ export const Sidebar = ({ role, currentPage, onNavigate, onLogout, userName }: S
           <Shield className="h-4.5 w-4.5 text-sidebar-primary" />
         </div>
         {!collapsed && (
-          <div className="overflow-hidden">
+          <div className="overflow-hidden flex-1">
             <h2 className="font-display font-bold text-sm text-sidebar-foreground tracking-tight">SecureMed</h2>
             <p className="text-xs text-sidebar-muted truncate">{userName || role}</p>
           </div>
         )}
+        {!collapsed && <NotificationBell onClick={() => onNavigate("notifications")} />}
       </div>
 
       {/* Nav */}

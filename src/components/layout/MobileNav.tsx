@@ -1,4 +1,4 @@
-import { LayoutDashboard, Users, FileText, Shield, Settings } from "lucide-react";
+import { LayoutDashboard, Users, FileText, Shield, Settings, CalendarDays, Bell } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface MobileNavProps {
@@ -9,9 +9,9 @@ interface MobileNavProps {
 
 const mobileItems = [
   { id: "dashboard", label: "Home", icon: LayoutDashboard, roles: ["admin", "doctor", "nurse", "patient"] },
+  { id: "appointments", label: "Appts", icon: CalendarDays, roles: ["admin", "doctor", "nurse", "patient"] },
   { id: "patients", label: "Patients", icon: Users, roles: ["admin", "doctor", "nurse"] },
-  { id: "records", label: "Records", icon: FileText, roles: ["admin", "doctor", "nurse", "patient"] },
-  { id: "security", label: "Security", icon: Shield, roles: ["admin"] },
+  { id: "notifications", label: "Alerts", icon: Bell, roles: ["admin", "doctor", "nurse", "patient"] },
   { id: "settings", label: "Settings", icon: Settings, roles: ["admin", "doctor", "nurse", "patient"] },
 ];
 
