@@ -1,9 +1,11 @@
 import { useState } from "react";
 import {
   LayoutDashboard, Users, FileText, Shield, Activity, Settings, LogOut,
-  ChevronLeft, ChevronRight, Lock, AlertTriangle, Database, Monitor, UserCog
+  ChevronLeft, ChevronRight, Lock, AlertTriangle, Database, Monitor, UserCog,
+  CalendarDays, Bell
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { NotificationBell } from "./NotificationBell";
 
 interface SidebarProps {
   role: string;
@@ -15,8 +17,10 @@ interface SidebarProps {
 
 const allNavItems = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, roles: ["admin", "doctor", "nurse", "patient"] },
+  { id: "appointments", label: "Appointments", icon: CalendarDays, roles: ["admin", "doctor", "nurse", "patient"] },
   { id: "patients", label: "Patient Records", icon: Users, roles: ["admin", "doctor", "nurse"] },
   { id: "records", label: "Medical Records", icon: FileText, roles: ["admin", "doctor", "nurse", "patient"] },
+  { id: "notifications", label: "Notifications", icon: Bell, roles: ["admin", "doctor", "nurse", "patient"] },
   { id: "users", label: "User Management", icon: UserCog, roles: ["admin"] },
   { id: "security", label: "Security Center", icon: Shield, roles: ["admin"] },
   { id: "audit", label: "Audit Logs", icon: Activity, roles: ["admin"] },
