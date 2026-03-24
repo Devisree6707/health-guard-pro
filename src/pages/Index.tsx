@@ -14,6 +14,8 @@ import { OWASPPage } from "@/components/dashboard/OWASPPage";
 import { InfrastructurePage } from "@/components/dashboard/InfrastructurePage";
 import { SessionsPage } from "@/components/dashboard/SessionsPage";
 import { SettingsPage } from "@/components/dashboard/SettingsPage";
+import { AppointmentsPage } from "@/components/dashboard/AppointmentsPage";
+import { NotificationsPage } from "@/components/dashboard/NotificationsPage";
 
 const Index = () => {
   const { user, role, profile, loading, signOut } = useAuth();
