@@ -18,7 +18,7 @@ interface AppNotification {
 
 export const NotificationsPage = () => {
   const { user } = useAuth();
-  const [notifications, setNotifications] = useState<Notification[]>([]);
+  const [notifications, setNotifications] = useState<AppNotification[]>([]);
   const [loading, setLoading] = useState(true);
 
   const fetch = async () => {
@@ -39,7 +39,7 @@ export const NotificationsPage = () => {
     const channel = supabase
       .channel("notifications-realtime")
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "notifications" }, (payload) => {
-        const n = payload.new as Notification;
+        const n = payload.new as AppNotification;
         if (n.user_id === user?.id) {
           setNotifications(prev => [n, ...prev]);
           toast.info(n.title, { description: n.message });
