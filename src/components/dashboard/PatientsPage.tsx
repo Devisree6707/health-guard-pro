@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Search, Plus, FileText, Shield, MoreVertical } from "lucide-react";
+import { Search, Plus, FileText, Shield, MoreVertical, AlertTriangle } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 
@@ -8,15 +8,24 @@ const patients = [
   { id: "P-002", name: "Sarah Williams", age: 32, condition: "Type 2 Diabetes", lastVisit: "2026-03-12", risk: "medium" },
   { id: "P-003", name: "Robert Chen", age: 67, condition: "Cardiac Arrhythmia", lastVisit: "2026-03-08", risk: "high" },
   { id: "P-004", name: "Emily Davis", age: 28, condition: "Asthma", lastVisit: "2026-03-11", risk: "low" },
-  { id: "P-005", name: "Michael Johnson", age: 54, condition: "COPD", lastVisit: "2026-03-09", risk: "medium" },
+  { id: "P-005", name: "Michael Johnson", age: 54, condition: "COPD", lastVisit: "2026-03-09", risk: "high" },
   { id: "P-006", name: "Lisa Anderson", age: 41, condition: "Migraine", lastVisit: "2026-03-13", risk: "low" },
+  { id: "P-007", name: "David Brown", age: 72, condition: "Heart Failure", lastVisit: "2026-03-07", risk: "high" },
+  { id: "P-008", name: "Anna Martinez", age: 38, condition: "Gestational Diabetes", lastVisit: "2026-03-11", risk: "medium" },
 ];
+
+const riskOrder: Record<string, number> = { high: 0, medium: 1, low: 2 };
 
 export const PatientsPage = () => {
   const [search, setSearch] = useState("");
-  const filtered = patients.filter((p) =>
-    p.name.toLowerCase().includes(search.toLowerCase()) || p.id.toLowerCase().includes(search.toLowerCase())
-  );
+  const [riskFilter, setRiskFilter] = useState<string>("all");
+
+  const filtered = patients
+    .filter((p) =>
+      (p.name.toLowerCase().includes(search.toLowerCase()) || p.id.toLowerCase().includes(search.toLowerCase())) &&
+      (riskFilter === "all" || p.risk === riskFilter)
+    )
+    .sort((a, b) => riskOrder[a.risk] - riskOrder[b.risk]);
 
   return (
     <div className="space-y-6">
