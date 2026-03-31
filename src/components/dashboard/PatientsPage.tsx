@@ -39,14 +39,29 @@ export const PatientsPage = () => {
         </Button>
       </div>
 
-      <div className="relative">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-        <Input
-          placeholder="Search by name or ID..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          className="pl-10"
-        />
+      <div className="flex flex-col sm:flex-row gap-3">
+        <div className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+          <Input
+            placeholder="Search by name or ID..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            className="pl-10"
+          />
+        </div>
+        <div className="flex gap-2">
+          {["all", "high", "medium", "low"].map((level) => (
+            <Button
+              key={level}
+              size="sm"
+              variant={riskFilter === level ? "default" : "outline"}
+              onClick={() => setRiskFilter(level)}
+              className={riskFilter === level && level === "high" ? "bg-destructive hover:bg-destructive/90" : riskFilter === level && level === "medium" ? "bg-warning hover:bg-warning/90 text-warning-foreground" : ""}
+            >
+              {level === "all" ? "All" : level.charAt(0).toUpperCase() + level.slice(1)}
+            </Button>
+          ))}
+        </div>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
