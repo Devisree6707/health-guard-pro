@@ -1,4 +1,4 @@
-import { LayoutDashboard, Users, FileText, Shield, Settings } from "lucide-react";
+import { LayoutDashboard, Users, FileText, Shield, Settings, CalendarDays } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface MobileNavProps {
