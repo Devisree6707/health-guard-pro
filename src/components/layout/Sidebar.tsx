@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
   LayoutDashboard, Users, FileText, Shield, Activity, Settings, LogOut,
-  ChevronLeft, ChevronRight, Lock, AlertTriangle, Database, Monitor
+  ChevronLeft, ChevronRight, Lock, AlertTriangle, Database, Monitor, CalendarDays
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -16,6 +16,7 @@ const allNavItems = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, roles: ["admin", "doctor", "nurse", "patient"] },
   { id: "patients", label: "Patient Records", icon: Users, roles: ["admin", "doctor", "nurse"] },
   { id: "records", label: "Medical Records", icon: FileText, roles: ["admin", "doctor", "nurse", "patient"] },
+  { id: "appointments", label: "Appointments", icon: CalendarDays, roles: ["admin", "doctor", "nurse", "patient"] },
   { id: "security", label: "Security Center", icon: Shield, roles: ["admin"] },
   { id: "audit", label: "Audit Logs", icon: Activity, roles: ["admin"] },
   { id: "pentest", label: "Pen Test Results", icon: AlertTriangle, roles: ["admin"] },
