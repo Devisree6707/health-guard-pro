@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
   LayoutDashboard, Users, FileText, Shield, Activity, Settings, LogOut,
-  ChevronLeft, ChevronRight, Lock, AlertTriangle, Database, Monitor
+  ChevronLeft, ChevronRight, Lock, AlertTriangle, Database, Monitor, CalendarDays
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
